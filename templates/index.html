@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost Person Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='1.1') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Neuro-Symbolic Drone-Based Lost Person Detection</h1>
+        <form action="/" method="post" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="reference_image">Upload Reference Image of Lost Person</label>
+                <input type="file" name="reference_image" id="reference_image" accept="image/*" required>
+            </div>
+            <div class="form-group">
+                <label for="drone_video">Upload Drone Video Feed</label>
+                <input type="file" name="drone_video" id="drone_video" accept="video/*" required>
+            </div>
+            <button type="submit">Process Video</button>
+        </form>
+        {% if result %}
+        <div class="result">
+            <h2>Result:</h2>
+            <p>{{ result }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
